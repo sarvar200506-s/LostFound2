@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
 
-function Listings({ items, onSelect }) {
+function Listings({ items, onSelect, isAdmin, onDelete }) {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('Barchasi')
 
@@ -12,6 +12,16 @@ function Listings({ items, onSelect }) {
 
     return matchesSearch && matchesFilter
   })
+
+  function handleDelete(item) {
+    const confirmDelete = window.confirm(
+      `"${item.title}" e’lonini o‘chirishni tasdiqlaysizmi?`
+    )
+
+    if (confirmDelete) {
+      onDelete(item)
+    }
+  }
 
   return (
     <section className="listings">
@@ -47,7 +57,20 @@ function Listings({ items, onSelect }) {
       <div className="cards">
         {filtered.map(item => (
           <article className="item-card" key={item.id}>
-            <div className="item-icon">{item.icon}</div>
+            {item.image_url ? (
+              <img
+                src={item.image_url}
+                alt={item.title}
+                style={{
+                  width: '100%',
+                  height: '180px',
+                  objectFit: 'cover',
+                  borderRadius: '12px'
+                }}
+              />
+            ) : (
+              <div className="item-icon">{item.icon}</div>
+            )}
 
             <span className={item.status === 'Topilgan' ? 'status found' : 'status lost'}>
               {item.status}
@@ -67,6 +90,17 @@ function Listings({ items, onSelect }) {
             >
               Batafsil ko‘rish →
             </button>
+
+            {isAdmin && (
+              <button
+                type="button"
+                className="details-btn"
+                style={{ marginTop: '10px', background: '#b91c1c', color: 'white' }}
+                onClick={() => handleDelete(item)}
+              >
+                🗑 O‘chirish
+              </button>
+            )}
           </article>
         ))}
 

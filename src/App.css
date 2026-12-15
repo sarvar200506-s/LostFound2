@@ -34,3 +34,11 @@ nav{display:flex;gap:30px;color:var(--muted);font-size:14px}nav a:hover{color:va
 .modal h2{margin:0 0 22px}.modal label{display:grid;gap:8px;color:var(--muted);font-size:13px;margin:15px 0}.modal input,.modal select,.modal textarea{width:100%;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text)}.modal textarea{min-height:90px;resize:vertical}.close{position:absolute;right:18px;top:12px;background:none;border:0;color:var(--muted);font-size:28px}.submit{width:100%;margin-top:14px}.large-icon{font-size:55px}.modal>p{color:var(--muted);line-height:1.7}
 @media(max-width:800px){.navbar{padding:0 18px}nav{display:none}.nav-actions{gap:6px}.theme-btn{font-size:12px;padding:10px}.navbar>.brand{font-size:20px}.navbar .add-btn{font-size:12px;padding:10px}}
 @media(max-width:600px){.hero{padding:75px 18px}.hero h1{letter-spacing:-1.5px}.stats{gap:25px}.stats strong{font-size:22px}.stats span{font-size:10px}.hero-actions{flex-direction:column;align-items:center}.cards{grid-template-columns:1fr}.listings{padding:60px 17px}.section-heading h2{font-size:27px}.count{font-size:11px}}
+/* Kunduzgi rejimda sarlavha rangi */
+.app.day .hero h1 {
+  color: #25213a !important;
+}
+
+.app.day .hero h1 span {
+  color: #7652d6 !important;
+}
